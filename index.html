@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المسبحة الذكية - حصن المسلم كامل</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1e3c72;
+            --secondary-color: #2a5298;
+            --accent-color: #4CAF50;
+            --danger-color: #f44336;
+            --text-light: #f0f0f0;
+            --text-dark: #333;
+            --bg-light: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --bg-dark: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c534c 100%);
+            --card-light: rgba(255, 255, 255, 0.85);
+            --card-dark: rgba(30, 30, 46, 0.7);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            transition: var(--transition);
+            background-attachment: fixed;
+            padding: 20px;
+        }
+
+        body.dark-mode {
+            background: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* زر تبديل الوضع المظلم */
+        .theme-toggle {
+            position: fixed;
+            left: 20px;
+            top: 20px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        /* رأس الصفحة */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--card-light);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        body.dark-mode header {
+            background: var(--card-dark);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        body.dark-mode h1 {
+            color: var(--text-light);
+        }
+
+        /* أزرار التنقل */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* الأقسام */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* قسم المسبحة */
+        .tasbih-container {
+            text-align: center;
+            padding: 40px;
+            background: var(--card-light);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        body.dark-mode .tasbih-container {
+            background: var(--card-dark);
+        }
+
+        .tasbih-selector {
+            margin-bottom: 30px;
+        }
+
+        .tasbih-selector label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 1.1em;
+            color: var(--primary-color);
+        }
+
+        body.dark-mode .tasbih-selector label {
+            color: var(--text-light);
+        }
+
+        .tasbih-selector select {
+            padding: 12px 25px;
+            font-size: 1.2em;
+            border-radius: 25px;
+            border: 2px solid var(--primary-color);
+            background: var(--card-light);
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            max-width: 300px;
+        }
+
+        body.dark-mode .tasbih-selector select {
+            background: var(--card-dark);
+            color: var(--text-light);
+        }
+
+        .tasbih-selector select:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.3);
+        }
+
+        /* الزر الدائري */
+        .tasbih-circle-wrapper {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .tasbih-btn {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .tasbih-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .tasbih-btn:active {
+            transform: scale(0.95);
+        }
+
+        .tasbih-number {
+            font-size: 4em;
+            font-weight: bold;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            pointer-events: none;
+            transition: var(--transition);
+        }
+
+        /* مؤشر الصوت */
+        .voice-indicator {
+            margin: 20px 0;
+            padding: 15px 25px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-size: 1.1em;
+            transition: var(--transition);
+            min-height: 60px;
+        }
+
+        body.dark-mode .voice-indicator {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .voice-indicator.listening {
+            background: rgba(76, 175, 80, 0.2);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        /* أزرار التحكم */
+        .tasbih-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+        }
+
+        .control-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .control-btn.danger {
+            background: var(--danger-color);
+        }
+
+        .control-btn.danger:hover {
+            background: #d32f2f;
+        }
+
+        /* عرض آخر ذكر */
+        .last-detected {
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.03);
+            border-radius: 10px;
+            font-size: 1em;
+            color: var(--text-dark);
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        body.dark-mode .last-detected {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-light);
+        }
+
+        /* قسم حصن المسلم */
+        .azkar-container {
+            background: var(--card-light);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        body.dark-mode .azkar-container {
+            background: var(--card-dark);
+        }
+
+        .azkar-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            font-size: 2em;
+        }
+
+        .category {
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .category:hover {
+            transform: translateX(-5px);
+        }
+
+        .category-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+
+        .category-header:hover {
+            background: var(--secondary-color);
+        }
+
+        .category-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            background: var(--card-light);
+        }
+
+        body.dark-mode .category-content {
+            background: var(--card-dark);
+        }
+
+        .category-content.active {
+            max-height: 2000px;
+        }
+
+        .zekr-item {
+            padding: 20px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .zekr-item:hover {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        body.dark-mode .zekr-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .zekr-text {
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        body.dark-mode .zekr-text {
+            color: var(--text-light);
+        }
+
+        .zekr-info {
+            font-size: 0.9em;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+
+        body.dark-mode .zekr-info {
+            color: #aaa;
+        }
+
+        .zekr-repeat {
+            font-size: 0.85em;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .arrow.rotated {
+            transform: rotate(180deg);
+        }
+
+        /* تحسينات الموبايل */
+        @media (max-width: 768px) {
+            .tasbih-btn {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .tasbih-number {
+                font-size: 3em;
+            }
+            
+            .tasbih-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-btn {
+                width: 220px;
+                justify-content: center;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .theme-toggle {
+                padding: 10px 15px;
+                font-size: 14px;
+                left: 10px;
+                top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- زر تبديل الوضع المظلم -->
+        <button class="theme-toggle" onclick="toggleTheme()">🌙 وضع مظلم</button>
+        
+        <!-- رأس الصفحة -->
+        <header>
+            <h1>📿 المسبحة الذكية</h1>
+            <p>التسبيح باللمس أو الصوت - التعرف الذكي على الأذكار</p>
+            <p style="font-size: 0.9em; margin-top: 10px; color: var(--accent-color);">
+                ⚠️ يجب السماح للموقع بالوصول للميكروفون لاستخدام التسبيح الصوتي
+            </p>
+        </header>
+
+        <!-- أزرار التنقل -->
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showSection('tasbih')">المسبحة</button>
+            <button class="nav-btn" onclick="showSection('azkar')">📖 حصن المسلم الكامل</button>
+        </div>
+
+        <!-- قسم المسبحة -->
+        <div id="tasbih" class="content-section active">
+            <div class="tasbih-container">
+                <!-- اختيار الذكر -->
+                <div class="tasbih-selector">
+                    <label>اختر الذكر:</label>
+                    <select id="tasbihSelect" onchange="updateCurrentTasbih()">
+                        <option value="سبحان الله">سبحان الله</option>
+                        <option value="الحمد لله">الحمد لله</option>
+                        <option value="لا إله إلا الله">لا إله إلا الله</option>
+                        <option value="الله أكبر">الله أكبر</option>
+                        <option value="لا حول ولا قوة إلا بالله">لا حول ولا قوة إلا بالله</option>
+                        <option value="استغفر الله">استغفر الله</option>
+                    </select>
+                </div>
+
+                <!-- الزر الدائري مع العداد -->
+                <div class="tasbih-circle-wrapper">
+                    <button class="tasbih-btn" onclick="incrementCounter()">
+                        <span class="tasbih-number" id="counter">0</span>
+                    </button>
+                </div>
+
+                <!-- مؤشر حالة الصوت -->
+                <div class="voice-indicator" id="voiceIndicator">
+                    <span>🎤</span>
+                    <span id="voiceStatus">التسبيح الصوتي: معطل</span>
+                </div>
+
+                <!-- أزرار التحكم -->
+                <div class="tasbih-controls">
+                    <button class="control-btn" id="voiceBtn" onclick="toggleVoice()">
+                        <span id="micIcon">🎤</span> تفعيل الصوت
+                    </button>
+                    <button class="control-btn" onclick="resetCounter()">🔄 تصفير</button>
+                </div>
+
+                <!-- عرض آخر ذكر تم كشفه -->
+                <div class="last-detected" id="lastDetected">
+                    آخر ذكر مستمع إليه: (لم يتم الكشف بعد)
+                </div>
+
+                <!-- تعليمات الاستخدام -->
+                <div style="margin-top: 20px; padding: 15px; background: rgba(76, 175, 80, 0.1); border-radius: 10px; font-size: 0.9em;">
+                    <strong>🎯 طريقة التسبيح الصوتي:</strong><br>
+                    1. اضغط "تفعيل الصوت"<br>
+                    2. اختر الذكر من القائمة<br>
+                    3. نطق الذكر بوضوح<br>
+                    4. سيتم العد تلقائيًا
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم حصن المسلم -->
+        <div id="azkar" class="content-section">
+            <div class="azkar-container">
+                <h2>📖 أذكار حصن المسلم - جميع الأقسام</h2>
+                <div id="azkarList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =================================================================
+        // قاعدة بيانات كاملة لجميع أذكار حصن المسلم المهمة
+        // =================================================================
+        const azkarDatabase = [
+            {
+                "category": "أذكار الاستيقاظ من النوم",
+                "azkar": [
+                    {
+                        "text": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَمَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+                        "info": "متفق عليه - رواه البخاري ومسلم"
+                    },
+                    {
+                        "text": "الْحَمْدُ لِلَّهِ الَّذِي عَافَانِي فِي جَسَدِي وَرَدَّ عَلَيَّ رُوحِي وَأَذِنَ لِي بِذِكْرِهِ",
+                        "info": "رواه أحمد والترمذي وصححه الألباني"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار دخول الخلاء",
+                "azkar": [
+                    {
+                        "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+                        "info": "متفق عليه - رواه البخاري ومسلم"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار الخروج من الخلاء",
+                "azkar": [
+                    {
+                        "text": "غُفْرَانَكَ الْحَمْدُ لِلَّهِ الَّذِي أَذْهَبَ عَنِّي الْأَذَى وَعَافَانِي",
+                        "info": "رواه الترمذي وصححه الألباني"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار الذهاب إلى المسجد",
+                "azkar": [
+                    {
+                        "text": "اللَّهُمَّ اجْعَلْ فِي قَلْبِي نُورًا وَفِي لِسَانِي نُورًا وَاجْعَلْ فِي سَمْعِي نُورًا وَفِي بَصَرِي نُورًا",
+                        "info": "متفق عليه - رواه البخاري ومسلم"
+                    },
+                    {
+                        "text": "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+                        "info": "رواه مسلم"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار دخول المسجد",
+                "azkar": [
+                    {
+                        "text": "بِسْمِ اللَّهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ",
+                        "info": "رواه البخاري لمسلم، رواحاً وذهاباً"
+                    },
+                    {
+                        "text": "رَبِّ اغْفِرْ لِي ذُنُوبِي وَافْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+                        "info": "رواه مسلم"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار الخروج من المسجد",
+                "azkar": [
+                    {
+                        "text": "بِسْمِ اللَّهِ وَالصَّلَاةُ وَالسَّلَامُ عَلَى رَسُولِ اللَّهِ",
+                        "info": "رواه البخاري لمسلم، رواحاً وذهاباً"
+                    },
+                    {
+                        "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ وَرَحْمَتِكَ",
+                        "info": "رواه مسلم"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار الأذان",
+                "azkar": [
+                    {
+                        "text": "إِذَا سَمِعْتُمُ النِّدَاءَ فَقُولُوا مِثْلَ مَا يَقُولُ الْمُؤَذِّنُ",
+                        "info": "رواه البخاري ومسلم"
+                    },
+                    {
+                        "text": "وَحَيَّ عَلَى الصَّلَاةِ وَحَيَّ عَلَى الْفَلَاحِ",
+                        "info": "رواه مسلم، إِذَا أُقِيمَتِ الصَّلَاةُ"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار الصباح والمساء",
+                "azkar": [
+                    {
+                        "text": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
+                        "info": "رواه أبو داود والترمذي وصححه الألباني",
+                        "repeat": "مرة واحدة"
+                    },
+                    {
+                        "text": "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
+                        "info": "رواه ابن السني وصححه الألباني",
+                        "repeat": "مرة واحدة"
+                    },
+                    {
+                        "text": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ",
+                        "info": "رواه البخاري",
+                        "repeat": "مرة واحدة"
+                    },
+                    {
+                        "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+                        "info": "رواه البخاري ومسلم، 10 مرات",
+                        "repeat": "10 مرات"
+                    },
+                    {
+                        "text": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+                        "info": "رواه مسلم، 3 مرات",
+                        "repeat": "3 مرات"
+                    },
+                    {
+                        "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ",
+                        "info": "رواه الترمذي وصححه الألباني",
+                        "repeat": "مرة واحدة"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار النوم",
+                "azkar": [
+                    {
+                        "text": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+                        "info": "متفق عليه - رواه البخاري ومسلم"
+                    },
+                    {
+                        "text": "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
+                        "info": "رواه البخاري ومسلم"
+                    },
+                    {
+                        "text": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ",
+                        "info": "رواه البخاري"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار المنزل",
+                "azkar": [
+                    {
+                        "text": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+                        "info": "رواه أحمد والترمذي وصححه الألباني، 3 مرات",
+                        "repeat": "3 مرات"
+                    },
+                    {
+                        "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ",
+                        "info": "رواه الترمذي وصححه الألباني"
+                    },
+                    {
+                        "text": "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+                        "info": "رواه أبو داود والترمذي وصححه الألباني"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار الخروج من المنزل",
+                "azkar": [
+                    {
+                        "text": "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+                        "info": "رواه أبو داود والترمذي وصححه الألباني"
+                    },
+                    {
+                        "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ أَوْ أَزِلَّ أَوْ أُزَلَّ",
+                        "info": "رواه أبو داود وصححه الألباني"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار الطعام والشراب",
+                "azkar": [
+                    {
+                        "text": "بِسْمِ اللَّهِ",
+                        "info": "متفق عليه - رواه البخاري ومسلم"
+                    },
+                    {
+                        "text": "اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ",
+                        "info": "رواه البخاري"
+                    },
+                    {
+                        "text": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ",
+                        "info": "رواه أبو داود والترمذي وصححه الألباني"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار السفر",
+                "azkar": [
+                    {
+                        "text": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ",
+                        "info": "متفق عليه - رواه البخاري ومسلم"
+                    },
+                    {
+                        "text": "اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى",
+                        "info": "رواه مسلم"
+                    },
+                    {
+                        "text": "اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرِنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ",
+                        "info": "رواه مسلم"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار الريح والعواصف",
+                "azkar": [
+                    {
+                        "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَأَعُوذُ بِكَ مِنْ شَرِّهَا",
+                        "info": "رواه مسلم"
+                    },
+                    {
+                        "text": "اللَّهُمَّ اجْعَلْهَا رَحْمَةً وَلَا تَجْعَلْهَا عَذَابًا",
+                        "info": "رواه مسلم"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار سماع الرعد",
+                "azkar": [
+                    {
+                        "text": "سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ",
+                        "info": "رواه مسلم"
+                    },
+                    {
+                        "text": "اللَّهُمَّ لَا تَقْتُلْنَا بِغَضَبِكَ وَلَا تُهْلِكْنَا بِعَذَابِكَ",
+                        "info": "رواه مسلم"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار رؤية الهلال",
+                "azkar": [
+                    {
+                        "text": "اللَّهُ أَكْبَرُ اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْيُمْنِ وَالْإِيمَانِ",
+                        "info": "رواه الترمذي وصححه الألباني"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار الاستسقاء",
+                "azkar": [
+                    {
+                        "text": "اللَّهُمَّ اسْقِنَا غَيْثًا مُجِيرًا سَيِّدًا طَيِّبًا",
+                        "info": "رواه مسلم"
+                    },
+                    {
+                        "text": "اللَّهُمَّ أَغِثْنَا اللَّهُمَّ أَغِثْنَا اللَّهُمَّ أَغِثْنَا",
+                        "info": "رواه البخاري ومسلم",
+                        "repeat": "3 مرات"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار سماع نباح الكلاب",
+                "azkar": [
+                    {
+                        "text": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+                        "info": "رواه مسلم"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار زيارة المريض",
+                "azkar": [
+                    {
+                        "text": "لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ",
+                        "info": "رواه البخاري"
+                    },
+                    {
+                        "text": "أَذْهِبِ الْبَأْسَ رَبَّ النَّاسِ وَاشْفِ أَنْتَ الشَّافِي",
+                        "info": "رواه البخاري"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار دخول السوق",
+                "azkar": [
+                    {
+                        "text": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ حَيٌّ لَا يَمُوتُ",
+                        "info": "رواه الترمذي وصححه الألباني"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار التعزية",
+                "azkar": [
+                    {
+                        "text": "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَاخْلُفْ لِي خَيْرًا مِنْهَا",
+                        "info": "رواه مسلم"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار الخوف والقلق",
+                "azkar": [
+                    {
+                        "text": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ غَضَبِهِ وَشَرِّ عِبَادِهِ",
+                        "info": "رواه مسلم"
+                    },
+                    {
+                        "text": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+                        "info": "رواه البخاري"
+                    },
+                    {
+                        "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ",
+                        "info": "رواه البخاري"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار المجلس",
+                "azkar": [
+                    {
+                        "text": "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ لَا إِلَهَ إِلَّا أَنْتَ أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ",
+                        "info": "رواه أحمد والترمذي وصححه الألباني"
+                    }
+                ]
+            },
+            {
+                "category": "أذكار دخول القرية أو البيت",
+                "azkar": [
+                    {
+                        "text": "اللَّهُمَّ افْتَحْ لَنَا أَبْوَابَ رَحْمَتِكَ",
+                        "info": "رواه أبو داود وصححه الألباني"
+                    }
+                ]
+            }
+        ];
+
+        // =================================================================
+        // متغيرات التطبيق
+        // =================================================================
+        let counter = 0;
+        let voiceEnabled = false;
+        let recognition = null;
+        let isDarkMode = false;
+        let currentTasbih = "سبحان الله";
+
+        // =================================================================
+        // دوال المسبحة
+        // =================================================================
+        function incrementCounter() {
+            counter++;
+            updateCounterDisplay();
+            saveCounter();
+            animateButton();
+        }
+
+        function updateCounterDisplay() {
+            const counterEl = document.getElementById('counter');
+            counterEl.textContent = counter;
+            
+            counterEl.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                counterEl.style.transform = 'scale(1)';
+            }, 100);
+            
+            if (counter % 33 === 0) {
+                counterEl.style.color = '#FF6B6B';
+                setTimeout(() => {
+                    counterEl.style.color = '#4CAF50';
+                }, 500);
+            }
+        }
+
+        function animateButton() {
+            const btn = document.querySelector('.tasbih-btn');
+            btn.style.background = 'var(--secondary-color)';
+            setTimeout(() => {
+                btn.style.background = 'var(--primary-color)';
+            }, 200);
+        }
+
+        function resetCounter() {
+            counter = 0;
+            document.getElementById('counter').textContent = counter;
+            saveCounter();
+        }
+
+        function saveCounter() {
+            localStorage.setItem('tasbihCounter', counter);
+        }
+
+        function updateCurrentTasbih() {
+            const select = document.getElementById('tasbihSelect');
+            currentTasbih = select.value;
+            document.getElementById('lastDetected').textContent = `آخر ذكر مستمع إليه: (لم يتم الكشف بعد)`;
+        }
+
+        // =================================================================
+        // دوال التحكم بالصوت
+        // =================================================================
+        function toggleVoice() {
+            if (!recognition) {
+                alert('التعرف على الصوت غير مدعوم في هذا المتصفح');
+                return;
+            }
+            
+            voiceEnabled = !voiceEnabled;
+            const voiceBtn = document.getElementById('voiceBtn');
+            const voiceIndicator = document.getElementById('voiceIndicator');
+            const voiceStatus = document.getElementById('voiceStatus');
+            
+            if (voiceEnabled) {
+                try {
+                    recognition.start();
+                    voiceBtn.innerHTML = '<span id="micIcon">⏹️</span> إيقاف الصوت';
+                    voiceBtn.classList.add('danger');
+                    voiceIndicator.classList.add('listening');
+                    voiceStatus.textContent = 'جاري الاستماع... قل الذكر المختار بوضوح';
+                    document.getElementById('lastDetected').textContent = 'آخر ذكر مستمع إليه: (في انتظار الكشف...)';
+                } catch (e) {
+                    console.error('Error starting recognition:', e);
+                    voiceEnabled = false;
+                }
+            } else {
+                recognition.stop();
+                voiceBtn.innerHTML = '<span id="micIcon">🎤</span> تفعيل الصوت';
+                voiceBtn.classList.remove('danger');
+                voiceIndicator.classList.remove('listening');
+                voiceStatus.textContent = 'التسبيح الصوتي: معطل';
+                document.getElementById('lastDetected').textContent = 'آخر ذكر مستمع إليه: (التسجيل متوقف)';
+            }
+        }
+
+        function handleVoiceResult(event) {
+            const lastResult = event.results[event.results.length - 1];
+            if (lastResult.isFinal) {
+                const transcript = lastResult[0].transcript.trim();
+                processVoiceCommand(transcript);
+            }
+        }
+
+        function processVoiceCommand(transcript) {
+            document.getElementById('lastDetected').textContent = `آخر ذكر مستمع إليه: "${transcript}"`;
+            
+            const tasbihKeywords = {
+                'سبحان الله': ['سبحان الله', 'سبحانلله', 'سبحان', 'سبحان الله العظيم', 'سبحانالله'],
+                'الحمد لله': ['الحمد لله', 'الحمدلله', 'الحمد', 'الحمد لله رب العالمين', 'الحمدلله'],
+                'لا إله إلا الله': ['لا إله إلا الله', 'لا اله الا الله', 'لا إله', 'لا إله إلا الله وحده'],
+                'الله أكبر': ['الله أكبر', 'الله اكبر', 'أكبر', 'الله أكبر ولله الحمد', 'الله'],
+                'لا حول ولا قوة إلا بالله': ['لا حول', 'لا قوة', 'حول', 'قوة', 'لا حول ولا قوة'],
+                'استغفر الله': ['استغفر', 'أستغفر', 'استغفر الله', 'اللهم استغفر', 'أستغفر الله']
+            };
+            
+            const selectedKeywords = tasbihKeywords[currentTasbih];
+            const isMatch = selectedKeywords.some(keyword => 
+                transcript.toLowerCase().includes(keyword.toLowerCase())
+            );
+            
+            if (isMatch) {
+                incrementCounter();
+                flashSuccess();
+            }
+        }
+
+        function flashSuccess() {
+            const indicator = document.getElementById('voiceIndicator');
+            indicator.style.background = 'rgba(76, 175, 80, 0.5)';
+            setTimeout(() => {
+                indicator.style.background = '';
+            }, 300);
+        }
+
+        function handleVoiceError(event) {
+            console.error('خطأ في التعرف على الصوت:', event.error);
+            voiceEnabled = false;
+            toggleVoice();
+            
+            let errorMessage = '❌ حدث خطأ: ';
+            switch(event.error) {
+                case 'no-speech':
+                    errorMessage += 'لم يتم الكشف عن صوت';
+                    break;
+                case 'audio-capture':
+                    errorMessage += 'لا يمكن الوصول للميكروفون - تأكد من إذن المتصفح';
+                    break;
+                case 'not-allowed':
+                    errorMessage += 'تم رفض إذن الميكروفون - اضغط على أيقونة القفل في شريط العنوان ثم السماح';
+                    break;
+                case 'network':
+                    errorMessage += 'مشكلة في الاتصال - التعرف على الصوت يحتاج إنترنت أول مرة';
+                    break;
+                default:
+                    errorMessage += event.error;
+            }
+            
+            document.getElementById('voiceStatus').textContent = errorMessage;
+            document.getElementById('lastDetected').textContent = 'آخر ذكر مستمع إليه: (خطأ في التسجيل)';
+        }
+
+        function handleVoiceEnd() {
+            if (voiceEnabled) {
+                setTimeout(() => {
+                    try {
+                        recognition.start();
+                    } catch (e) {
+                        console.error('Error restarting recognition:', e);
+                    }
+                }, 100);
+            }
+        }
+
+        // =================================================================
+        // دوال التنقل والأذكار
+        // =================================================================
+        function showSection(sectionName) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            document.getElementById(sectionName).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            if (sectionName === 'azkar') {
+                loadAzkar();
+            }
+        }
+
+        function loadAzkar() {
+            const azkarList = document.getElementById('azkarList');
+            
+            if (azkarList.children.length > 0) return;
+            
+            azkarDatabase.forEach((category, index) => {
+                const categoryDiv = createAzkarCategory(category, index);
+                azkarList.appendChild(categoryDiv);
+            });
+        }
+
+        function createAzkarCategory(category, index) {
+            const categoryDiv = document.createElement('div');
+            categoryDiv.className = 'category';
+            
+            const header = document.createElement('div');
+            header.className = 'category-header';
+            header.onclick = () => toggleCategory(index);
+            header.innerHTML = `
+                <span>${category.category}</span>
+                <span class="arrow" id="arrow-${index}">▼</span>
+            `;
+            
+            const content = document.createElement('div');
+            content.className = 'category-content';
+            content.id = `content-${index}`;
+            
+            category.azkar.forEach(zekr => {
+                const zekrItem = createZekrItem(zekr);
+                content.appendChild(zekrItem);
+            });
+            
+            categoryDiv.appendChild(header);
+            categoryDiv.appendChild(content);
+            
+            return categoryDiv;
+        }
+
+        function createZekrItem(zekr) {
+            const item = document.createElement('div');
+            item.className = 'zekr-item';
+            
+            const text = document.createElement('div');
+            text.className = 'zekr-text';
+            text.textContent = zekr.text;
+            
+            const info = document.createElement('div');
+            info.className = 'zekr-info';
+            info.textContent = zekr.info;
+            
+            item.appendChild(text);
+            item.appendChild(info);
+            
+            if (zekr.repeat) {
+                const repeat = document.createElement('div');
+                repeat.className = 'zekr-repeat';
+                repeat.textContent = `التكرار: ${zekr.repeat}`;
+                item.appendChild(repeat);
+            }
+            
+            return item;
+        }
+
+        function toggleCategory(index) {
+            const content = document.getElementById(`content-${index}`);
+            const arrow = document.getElementById(`arrow-${index}`);
+            
+            content.classList.toggle('active');
+            arrow.classList.toggle('rotated');
+        }
+
+        // =================================================================
+        // دوال عامة
+        // =================================================================
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            document.body.classList.toggle('dark-mode');
+            
+            const themeBtn = document.querySelector('.theme-toggle');
+            themeBtn.textContent = isDarkMode ? '☀️ وضع نهاري' : '🌙 وضع مظلم';
+            
+            localStorage.setItem('darkMode', isDarkMode);
+        }
+
+        // دعم لوحة المفاتيح
+        document.addEventListener('keydown', function(event) {
+            if (document.querySelector('.tasbih-container')) {
+                switch(event.code) {
+                    case 'Space':
+                        event.preventDefault();
+                        incrementCounter();
+                        break;
+                    case 'KeyR':
+                        resetCounter();
+                        break;
+                    case 'KeyV':
+                        toggleVoice();
+                        break;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
